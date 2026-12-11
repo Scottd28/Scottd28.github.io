@@ -22,11 +22,8 @@ body {
    WHITE-BACKGROUND REMOVAL FILTERS
 ========================================================= */
 .ink-white {
-  filter: invert(1) contrast(1.6) brightness(1.1);
+  filter: invert(1) contrast(1.8) brightness(1.15);
   mix-blend-mode: screen;
-  -webkit-transform: translateZ(0);
-  transform: translateZ(0);
-  will-change: transform;
 }
 
 .ink-black {
@@ -80,14 +77,23 @@ body {
   isolation: isolate;
   min-height: 100vh;
   width: 100%;
-  background:
-    linear-gradient(rgba(22, 13, 8, 0.22), rgba(22, 13, 8, 0.32)),
-    url('assets/background.jpg') center / cover no-repeat;
+  background-color: #1c100a;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   padding: 1.25rem 3.5rem 2.5rem;
   overflow: hidden;
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgba(22, 13, 8, 0.22), rgba(22, 13, 8, 0.32)),
+    url('assets/background.jpg') center / cover no-repeat;
+  pointer-events: none;
 }
 
 /* Top-Right Navigation */
