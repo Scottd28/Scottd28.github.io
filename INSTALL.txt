@@ -1,0 +1,8 @@
+1. Back up your current site.
+2. Replace index.html, styles.css, and script.js with these files.
+3. Replace or merge the included assets folder.
+4. Keep the folder structure unchanged.
+5. Hard-refresh the page (Ctrl+Shift+R / Cmd+Shift+R).
+
+The resume PDF is included at assets/Scott-Ruiz-Resume.pdf.
+The homepage Polaroid stays layered over the logo and flips on click/tap.

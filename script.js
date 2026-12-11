@@ -129,10 +129,13 @@ document.getElementById('open-resume').addEventListener('click', (e) => {
   e.preventDefault();
   openModal(
     `<iframe
-      src="${ASSET_MAP.resume}#view=FitH"
+      src="${ASSET_MAP.resume}#toolbar=1&navpanes=0&view=FitH"
       title="Scott Ruiz Resume"
       class="resume-pdf-frame"
-    ></iframe>`,
+    ></iframe>
+    <a class="resume-fallback-link" href="${ASSET_MAP.resume}" target="_blank" rel="noopener noreferrer">
+      Open resume in a new tab
+    </a>`,
     { isPdf: true }
   );
 });
