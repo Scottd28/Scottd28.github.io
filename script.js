@@ -147,3 +147,44 @@ backdrop.addEventListener('click', (e) => {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeModal();
 });
+// =========================================================
+// CONVERT .ink-white IMAGES TO TRUE TRANSPARENT PNGS (SAFARI FIX)
+// =========================================================
+function makeWhiteInkTransparent(img) {
+  if (!img.complete || img.naturalWidth === 0) return;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = img.naturalWidth;
+  canvas.height = img.naturalHeight;
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(img, 0, 0);
+
+  const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const data = imageData.data;
+
+  for (let i = 0; i < data.length; i += 4) {
+    const origAlpha = data[i + 3];
+    // Preserve already-transparent pixels (e.g. projects.png, about me.png)
+    if (origAlpha === 0) continue;
+
+    // Brightness of original pixel (0 = black ink, 255 = white paper)
+    const brightness = (data[i] + data[i + 1] + data[i + 2]) / 3;
+    // Invert brightness into alpha AND respect the original alpha channel
+    const inkAlpha = Math.max(0, Math.min(255, (255 - brightness) * 1.4));
+    data[i] = 255;     // R
+    data[i + 1] = 255; // G
+    data[i + 2] = 255; // B
+    data[i + 3] = (inkAlpha * origAlpha) / 255;
+  }
+
+  ctx.putImageData(imageData, 0, 0);
+  img.src = canvas.toDataURL('image/png');
+}
+
+document.querySelectorAll('img.ink-white').forEach((img) => {
+  if (img.complete) {
+    makeWhiteInkTransparent(img);
+  } else {
+    img.addEventListener('load', () => makeWhiteInkTransparent(img), { once: true });
+  }
+});

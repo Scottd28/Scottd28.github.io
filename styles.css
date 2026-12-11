@@ -18,13 +18,6 @@ body {
   overflow-x: hidden;
 }
 
-/* =========================================================
-   WHITE-BACKGROUND REMOVAL FILTERS
-========================================================= */
-.ink-white {
-  filter: invert(1) contrast(1.8) brightness(1.15);
-  mix-blend-mode: screen;
-}
 
 .ink-black {
   mix-blend-mode: multiply;
