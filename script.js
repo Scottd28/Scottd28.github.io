@@ -53,43 +53,43 @@ if (heroPolaroidFlip) {
 // =========================================================
 const PROJECTS = {
   uilc: {
-    title: 'Utah Independence Living Center',
-    summary: 'Add your description for Utah Independence Living Center here.',
-    repo: 'https://github.com/wu-cmpt375-2026spring/uilc-website'
+    title: 'Utah Independent Living Center',
+    summary: 'A collaborative web development project building an accessible website that connects individuals with disabilities to services, resources, and community support.',
+    repo: 'https://www.uilc.org/'
   },
   'bobs-math': {
     title: "Bob's Math Adventure",
-    summary: "Add your description for Bob's Math Adventure here.",
+    summary: 'An interactive educational platform featuring math games, classroom management, student assignments, and progress tracking.',
     repo: 'https://github.com/Scottd28/BobsMathAdventure'
   },
   chatroom: {
     title: 'ChatRoom',
-    summary: 'Add your description for ChatRoom here.',
+    summary: 'A client-server messaging application exploring network programming, socket communication, and concurrent connections.',
     repo: 'https://github.com/Scottd28/ChatRoom'
   },
   newmoon: {
     title: 'NewMoon',
-    summary: 'Add your description for NewMoon here.',
+    summary: 'A compiler built with Java and ANTLR that translates a custom programming language directly into Java bytecode through an AST-based compilation pipeline.',
     repo: 'https://github.com/Scottd28/newmoon'
   },
   asteroids: {
     title: 'Asteroids',
-    summary: 'Add your description for Asteroids here.',
+    summary: 'A recreation of the classic arcade game featuring player-controlled spacecraft, asteroid destruction, and interactive gameplay.',
     repo: 'https://github.com/Scottd28/asteroids'
   },
   reversi: {
     title: 'Reversi',
-    summary: 'Add your description for Reversi here.',
+    summary: 'A implementation of the strategy board game Reversi featuring turn-based gameplay and automated rule enforcement.',
     repo: 'https://github.com/Scottd28/reversiGame'
   },
   casting: {
     title: 'Academic Casting Database',
-    summary: 'Add your description for Academic Casting Database here.',
-    repo: 'https://github.com/Scottd28'
+    summary: 'A theatrical casting application that organizes productions, actors, and characters while matching performers to roles based on their qualifications.',
+    repo: 'https://github.com/Scottd28/AcademicCastingDB'
   },
   sceneready: {
     title: 'SceneReady [in progress]',
-    summary: 'Add your description for SceneReady here.',
+    summary: 'An AI-assisted script memorization application that helps actors rehearse lines through speech recognition, text-to-speech, and performance feedback. [IN PROGRESS]',
     repo: 'https://github.com/Scottd28/SceneReady'
   }
 };

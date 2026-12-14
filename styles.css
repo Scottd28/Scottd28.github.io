@@ -320,10 +320,10 @@ body {
 /* Bottom-Left Angled Parchment Resume Tab (Dog-Eared Fold + Parallel Type) */
 .torn-corner {
   position: absolute;
-  left: -34px;
-  bottom: -48px;
+  left: -4px;       
+  bottom: -76px;     
   width: 310px;
-  height: 168px;
+  height: 268px;
   background:
     radial-gradient(circle at 80% 18%, rgba(255, 255, 255, 0.72), transparent 55%),
     linear-gradient(150deg, #f8f3e8 0%, #eae1d0 65%, #dcd1bd 100%);
