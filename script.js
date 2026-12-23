@@ -119,7 +119,7 @@ document.querySelectorAll('.project-card').forEach((card) => {
       <h3>${proj.title}</h3>
       <p>${proj.summary}</p>
       <div class="modal-links">
-        <a href="${proj.repo}" target="_blank" rel="noopener noreferrer" class="modal-btn">View on GitHub</a>
+        <a href="${proj.repo}" target="_blank" rel="noopener noreferrer" class="modal-btn">View Further</a>
       </div>
     `);
   });
@@ -148,9 +148,10 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeModal();
 });
 // =========================================================
-// CONVERT .ink-white IMAGES TO TRUE TRANSPARENT PNGS (SAFARI FIX)
+// Remove paper backgrounds so Safari displays the page underneath.
 // =========================================================
-function makeWhiteInkTransparent(img) {
+function removePaperBackground(img) {
+  const whiteInk = img.classList.contains('ink-white');
   if (!img.complete || img.naturalWidth === 0) return;
 
   const canvas = document.createElement('canvas');
@@ -167,6 +168,23 @@ function makeWhiteInkTransparent(img) {
     // Preserve already-transparent pixels (e.g. projects.png, about me.png)
     if (origAlpha === 0) continue;
 
+    if (!whiteInk) {
+      // Convert white paper to alpha, including the white mixed into soft edges.
+      // Keep the original contrast and remove the off-white screenshot noise.
+      for (let channel = i; channel < i + 3; channel++) {
+        data[channel] = (data[channel] - 127.5) * 1.15 + 127.5;
+      }
+      const white = Math.min(data[i], data[i + 1], data[i + 2]);
+      const opacity = 255 - white;
+      if (opacity > 0) {
+        for (let channel = i; channel < i + 3; channel++) {
+          data[channel] = (data[channel] - white) * 255 / opacity;
+        }
+      }
+      data[i + 3] = origAlpha * opacity / 255;
+      continue;
+    }
+
     // Brightness of original pixel (0 = black ink, 255 = white paper)
     const brightness = (data[i] + data[i + 1] + data[i + 2]) / 3;
     // Invert brightness into alpha AND respect the original alpha channel
@@ -181,10 +199,10 @@ function makeWhiteInkTransparent(img) {
   img.src = canvas.toDataURL('image/png');
 }
 
-document.querySelectorAll('img.ink-white').forEach((img) => {
+document.querySelectorAll('img.ink-white, .project-icon-box img').forEach((img) => {
   if (img.complete) {
-    makeWhiteInkTransparent(img);
+    removePaperBackground(img);
   } else {
-    img.addEventListener('load', () => makeWhiteInkTransparent(img), { once: true });
+    img.addEventListener('load', () => removePaperBackground(img), { once: true });
   }
 });

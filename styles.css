@@ -144,8 +144,14 @@ body {
   margin-top: -1rem;
 }
 
-.hero-logo {
+.hero-lockup {
+  position: relative;
   width: min(465px, 72%);
+  aspect-ratio: 1;
+}
+
+.hero-logo {
+  width: 100%;
   height: auto;
   display: block;
   z-index: 2;
@@ -153,9 +159,10 @@ body {
 
 .hero-polaroid-wrap {
   position: absolute;
-  right: 1%;
-  bottom: -14px;
-  width: min(295px, 49%);
+  /* Position against the square name artwork, including its blank margins. */
+  left: 78.6%;
+  top: 47.5%;
+  width: 52%;
   aspect-ratio: 0.80 / 1;
   transform: rotate(21deg);
   z-index: 3;
@@ -597,6 +604,8 @@ body {
 }
 
 .project-icon-box img {
+  mix-blend-mode: normal;
+  filter: none;
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -961,16 +970,6 @@ img {
     margin-top: 0;
   }
 
-  .hero-logo {
-    width: 70%;
-  }
-
-  .hero-polaroid-wrap {
-    width: min(32%, 175px);
-    right: 0;
-    bottom: 0;
-  }
-
   .hero-skillset {
     max-width: 440px;
     margin-top: 2rem;
@@ -1059,23 +1058,6 @@ img {
     aspect-ratio: 1.2 / 1;
     margin: 0 auto;
     align-items: center;
-  }
-
-  .hero-logo {
-    width: 70%;
-    max-height: 100%;
-    object-fit: contain;
-  }
-
-  .hero-polaroid-wrap {
-    width: min(31%, 170px);
-    right: 1%;
-    bottom: 1%;
-    transform: rotate(14deg);
-  }
-
-  .hero-polaroid-wrap:hover {
-    transform: rotate(12deg) scale(1.02);
   }
 
   .hero-skillset {
@@ -1271,23 +1253,6 @@ img {
     margin: 0 auto;
     align-items: center;
     justify-content: flex-start;
-  }
-
-  .hero-logo {
-    width: 71%;
-    max-height: 100%;
-    object-fit: contain;
-  }
-
-  .hero-polaroid-wrap {
-    width: clamp(112px, 31vw, 140px);
-    right: 1%;
-    bottom: 1%;
-    transform: rotate(12deg);
-  }
-
-  .hero-polaroid-wrap:hover {
-    transform: rotate(10deg) scale(1.02);
   }
 
   .polaroid-back {
@@ -1610,15 +1575,6 @@ img {
 
   .hero-identity {
     width: 100%;
-  }
-
-  .hero-logo {
-    width: 69%;
-  }
-
-  .hero-polaroid-wrap {
-    width: 31%;
-    right: 0;
   }
 
   .skillset-frame-box {
